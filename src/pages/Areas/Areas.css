@@ -12,7 +12,7 @@
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 26px 22px;
+  padding: 24px 22px;
   display: flex;
   flex-direction: column;
   transition:
@@ -29,6 +29,14 @@
   box-shadow: var(--shadow-md);
 }
 
+.area-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
 .area-icon-wrap {
   width: 42px;
   height: 42px;
@@ -37,7 +45,16 @@
   color: var(--primary);
   display: grid;
   place-items: center;
-  margin-bottom: 14px;
+}
+
+.area-count-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink-muted);
 }
 
 .area-role {
@@ -63,14 +80,100 @@
   color: var(--ink-muted);
 }
 
+/* Coastal Build USP Strip */
+.coastal-strip {
+  margin-top: 32px;
+  padding: 32px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, #0b1b33 0%, #102a4e 55%, #0e3a6d 100%);
+  color: #ffffff;
+  box-shadow: var(--shadow-md);
+}
+
+.coastal-strip-head {
+  margin-bottom: 24px;
+}
+
+.coastal-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.16);
+  color: #7dd3fc;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.coastal-title {
+  margin: 0;
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.coastal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.coastal-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.coastal-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(56, 189, 248, 0.18);
+  color: #7dd3fc;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.coastal-item-title {
+  margin: 0 0 6px;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.coastal-item-desc {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.78);
+}
+
 @media (max-width: 960px) {
   .areas-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .coastal-grid {
+    grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 540px) {
   .areas-grid {
     grid-template-columns: 1fr;
+  }
+
+  .coastal-strip {
+    padding: 24px 18px;
   }
 }
