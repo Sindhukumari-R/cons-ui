@@ -1,8 +1,51 @@
-.floating-wa-btn {
+.floating-actions {
   position: fixed;
   right: 24px;
   bottom: 24px;
   z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.floating-actions > * {
+  pointer-events: auto;
+}
+
+.scroll-top-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: var(--ink);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.26);
+  opacity: 0;
+  transform: translateY(14px) scale(0.9);
+  pointer-events: none;
+  transition:
+    opacity 0.25s ease,
+    transform 0.3s var(--ease-out-expo),
+    background-color 0.2s ease;
+}
+
+.scroll-top-btn.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.scroll-top-btn:hover {
+  background: var(--primary);
+  transform: translateY(-3px);
+}
+
+.floating-wa-btn {
   display: inline-flex;
   align-items: center;
   gap: 9px;
@@ -26,6 +69,11 @@
 }
 
 @media (max-width: 680px) {
+  .floating-actions {
+    right: 16px;
+    bottom: calc(78px + env(safe-area-inset-bottom));
+  }
+
   .floating-wa-btn {
     display: none;
   }

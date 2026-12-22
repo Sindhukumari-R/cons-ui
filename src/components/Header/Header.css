@@ -39,7 +39,7 @@
   gap: 11px;
   font-weight: 700;
   font-size: 1.02rem;
-  letter-spacing: -0.02em;
+  letter-spacing: normal;
   flex-shrink: 0;
 }
 

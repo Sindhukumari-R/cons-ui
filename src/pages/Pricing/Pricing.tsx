@@ -51,7 +51,7 @@ export const Pricing: React.FC<PricingProps> = ({
       <div className="container">
         <div className="section-header" data-animate="fade-up">
           <div className="eyebrow">Pricing &amp; Estimator</div>
-          <h2 className="section-title">Straightforward, per-sq-ft pricing</h2>
+          <h2 className="section-title">Straightforward pricing per sqft</h2>
           <p className="section-subtitle">
             Select a package to preview your instant construction estimate and milestone payment plan.
           </p>
@@ -280,7 +280,7 @@ export const Pricing: React.FC<PricingProps> = ({
 
         <p className="pricing-footnote" data-animate="fade-up">
           * Indicative estimate for Ramanathapuram district. Compound wall, borewell, soil test &amp;
-          government approvals quoted separately after site survey.
+          government approvals are quoted separately after site survey.
         </p>
       </div>
     </section>

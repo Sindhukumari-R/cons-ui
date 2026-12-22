@@ -9,7 +9,7 @@ interface HomeProps {
 }
 
 const MetricCounter: React.FC<{ metric: HeroMetric; delayMs: number }> = ({ metric, delayMs }) => {
-  const { ref, value } = useCountUp(metric.target);
+  const { ref, value } = useCountUp(metric.target, 1300, metric.start ?? 0);
 
   return (
     <div

@@ -4,13 +4,14 @@ import { useCountUp } from '../../utils/scrollAnimation';
 import { ABOUT_IMAGE_SRC, ABOUT_METRICS, COMMITMENT_STATS } from './About';
 import './About.css';
 
-const AnimatedStat: React.FC<{ target: number; suffix: string; label: string; className: string }> = ({
-  target,
-  suffix,
-  label,
-  className,
-}) => {
-  const { ref, value } = useCountUp(target);
+const AnimatedStat: React.FC<{
+  start?: number;
+  target: number;
+  suffix: string;
+  label: string;
+  className: string;
+}> = ({ start = 0, target, suffix, label, className }) => {
+  const { ref, value } = useCountUp(target, 1300, start);
 
   return (
     <div ref={ref} className={className}>
@@ -63,6 +64,7 @@ export const About: React.FC = () => {
               {ABOUT_METRICS.map((item) => (
                 <AnimatedStat
                   key={item.label}
+                  start={item.start}
                   target={item.target}
                   suffix={item.suffix}
                   label={item.label}
@@ -94,6 +96,7 @@ export const About: React.FC = () => {
                 style={{ '--delay': `${idx * 90}ms` } as React.CSSProperties}
               >
                 <AnimatedStat
+                  start={stat.start}
                   target={stat.target}
                   suffix={stat.suffix}
                   label={stat.label}

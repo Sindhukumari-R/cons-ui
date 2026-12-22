@@ -28,9 +28,9 @@ export const SERVICES_LIST: ServiceItem[] = [
   {
     id: 'interior',
     icon: 'interior',
-    title: 'Interior Fit-out',
+    title: 'Interior Fit-Out',
     description:
-      'Modular kitchens, wardrobes, false ceilings, lighting layouts, and weather-proof exterior finishes.',
+      'Modular kitchens, wardrobes, false ceilings, lighting layouts, and weatherproof exterior finishes.',
     tag: 'Custom Millwork & Lighting',
   },
   {
