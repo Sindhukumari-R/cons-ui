@@ -7,9 +7,9 @@ export const BRAND_NAME = 'TamilaNex Constructions';
 export const BRAND_SHORT = 'TamilaNex';
 
 export const NAV_ITEMS: NavItem[] = [
-  { label: 'Company', href: '#about' },
-  { label: 'Services', href: '#services' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Pricing', href: '#pricing' },
-  { label: 'Areas We Serve', href: '#areas' },
+  { label: 'About Us', href: '#about' },
+  { label: 'Our Services', href: '#services' },
+  { label: 'Our Projects', href: '#projects' },
+  { label: 'Cost Estimator', href: '#pricing' },
+  { label: 'Locations', href: '#areas' },
 ];

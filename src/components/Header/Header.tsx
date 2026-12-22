@@ -3,7 +3,11 @@ import { Home as HomeIcon, Menu, X } from 'lucide-react';
 import { BRAND_NAME, NAV_ITEMS } from './Header';
 import './Header.css';
 
-export const Header: React.FC = () => {
+interface HeaderProps {
+  forceSolid?: boolean;
+}
+
+export const Header: React.FC<HeaderProps> = ({ forceSolid = false }) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -41,7 +45,7 @@ export const Header: React.FC = () => {
 
   return (
     <>
-      <header className={`site-header ${scrolled ? 'is-scrolled' : 'is-transparent'}`}>
+      <header className={`site-header ${scrolled || forceSolid ? 'is-scrolled' : 'is-transparent'}`}>
         <div className="container header-inner">
           <a href="#home" className="brand-link" onClick={closeMenu}>
             <span className="brand-badge" aria-hidden="true">
@@ -57,7 +61,7 @@ export const Header: React.FC = () => {
               </a>
             ))}
             <a href="#contact" className="btn btn-primary nav-cta">
-              Get a Quote
+              Get a Free Quote
             </a>
           </nav>
 
@@ -109,7 +113,7 @@ export const Header: React.FC = () => {
 
         <div className="drawer-footer">
           <a href="#contact" className="btn btn-primary drawer-cta" onClick={closeMenu}>
-            Get a Quote
+            Get a Free Quote
           </a>
         </div>
       </aside>

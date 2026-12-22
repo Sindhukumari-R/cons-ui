@@ -1,5 +1,5 @@
 .contact-section {
-  background: linear-gradient(180deg, var(--surface) 0%, #eef4fc 100%);
+  background: linear-gradient(180deg, var(--surface) 0%, #ede3d1 100%);
 }
 
 .contact-grid {
@@ -96,7 +96,7 @@ a.contact-detail-item:hover {
 .form-input:focus {
   outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.14);
+  box-shadow: 0 0 0 3px rgba(22, 40, 76, 0.14);
 }
 
 .form-textarea {

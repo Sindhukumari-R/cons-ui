@@ -1,8 +1,8 @@
 .site-footer {
-  background: var(--bg);
-  border-top: 1px solid var(--border);
+  background: var(--navy);
+  border-top: 1px solid rgba(245, 239, 228, 0.12);
   padding: 64px 0 32px;
-  color: var(--ink);
+  color: var(--cream);
 }
 
 .footer-grid {
@@ -10,7 +10,7 @@
   grid-template-columns: 1.5fr repeat(3, 1fr);
   gap: 40px;
   padding-bottom: 44px;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid rgba(245, 239, 228, 0.14);
 }
 
 .footer-brand {
@@ -19,6 +19,7 @@
   gap: 10px;
   font-weight: 700;
   font-size: 1.02rem;
+  color: var(--cream-soft);
   margin-bottom: 14px;
 }
 
@@ -26,8 +27,8 @@
   width: 34px;
   height: 34px;
   border-radius: 9px;
-  background: var(--primary);
-  color: #ffffff;
+  background: var(--amber);
+  color: var(--navy);
   display: grid;
   place-items: center;
 }
@@ -36,7 +37,7 @@
   margin: 0;
   max-width: 290px;
   font-size: 0.92rem;
-  color: var(--ink-muted);
+  color: rgba(245, 239, 228, 0.78);
 }
 
 .footer-heading {
@@ -45,7 +46,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--ink);
+  color: var(--amber);
 }
 
 .footer-list {
@@ -58,12 +59,12 @@
 
 .footer-link {
   font-size: 0.92rem;
-  color: var(--ink-muted);
+  color: rgba(245, 239, 228, 0.78);
   transition: color 0.2s ease;
 }
 
 .footer-link:hover {
-  color: var(--primary);
+  color: var(--amber);
 }
 
 .footer-bottom {
@@ -74,7 +75,7 @@
   justify-content: space-between;
   gap: 12px;
   font-size: 0.86rem;
-  color: var(--ink-subtle);
+  color: rgba(245, 239, 228, 0.65);
 }
 
 .footer-bottom p {
