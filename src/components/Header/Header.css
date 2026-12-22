@@ -12,16 +12,16 @@
 }
 
 .site-header.is-transparent {
-  background: linear-gradient(180deg, rgba(8, 15, 30, 0.68) 0%, rgba(8, 15, 30, 0) 100%);
+  background: linear-gradient(180deg, rgba(22, 40, 76, 0.78) 0%, rgba(22, 40, 76, 0) 100%);
   border-bottom: 1px solid transparent;
-  color: #ffffff;
+  color: var(--cream-soft);
 }
 
 .site-header.is-scrolled {
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(253, 251, 247, 0.92);
   backdrop-filter: saturate(180%) blur(16px);
-  border-bottom: 1px solid rgba(229, 231, 235, 0.85);
-  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 4px 20px rgba(22, 40, 76, 0.08);
   color: var(--ink);
 }
 
@@ -47,11 +47,17 @@
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  background: var(--primary);
-  color: #ffffff;
+  background: var(--navy);
+  color: var(--cream-soft);
   display: grid;
   place-items: center;
-  box-shadow: 0 6px 16px rgba(0, 113, 227, 0.35);
+  box-shadow: 0 6px 16px rgba(22, 40, 76, 0.28);
+}
+
+.site-header.is-transparent .brand-badge {
+  background: var(--amber);
+  color: var(--navy);
+  box-shadow: 0 6px 16px rgba(255, 181, 71, 0.3);
 }
 
 .desktop-nav {
@@ -64,6 +70,7 @@
   font-size: 0.92rem;
   font-weight: 500;
   opacity: 0.88;
+  white-space: nowrap;
   transition: opacity 0.2s ease, color 0.2s ease;
 }
 
@@ -79,6 +86,18 @@
 .nav-cta {
   padding: 9px 18px;
   font-size: 0.88rem;
+  white-space: nowrap;
+}
+
+.site-header.is-transparent .nav-cta {
+  background: var(--amber);
+  color: var(--navy);
+  box-shadow: 0 8px 20px rgba(255, 181, 71, 0.28);
+}
+
+.site-header.is-transparent .nav-cta:hover {
+  background: var(--amber-dark);
+  color: var(--navy-dark);
 }
 
 .menu-toggle {
@@ -94,7 +113,7 @@
 .drawer-scrim {
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, 0.48);
+  background: rgba(22, 40, 76, 0.5);
   backdrop-filter: blur(4px);
   z-index: 990;
   opacity: 0;
@@ -113,13 +132,13 @@
   right: 0;
   bottom: 0;
   width: min(320px, 84vw);
-  background: #ffffff;
+  background: var(--cream-soft);
   color: var(--ink);
   z-index: 1000;
   display: flex;
   flex-direction: column;
   padding: 20px 24px 28px;
-  box-shadow: -12px 0 36px rgba(15, 23, 42, 0.16);
+  box-shadow: -12px 0 36px rgba(22, 40, 76, 0.18);
   transform: translateX(105%);
   transition: transform 0.32s var(--ease-out-expo);
 }

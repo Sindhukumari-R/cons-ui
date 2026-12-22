@@ -36,7 +36,7 @@ export function useScrollProgress(): number {
   return progress;
 }
 
-export function useScrollRevealObserver(): void {
+export function useScrollRevealObserver(refreshKey?: string): void {
   useEffect(() => {
     const targets = Array.from(document.querySelectorAll<HTMLElement>('[data-animate]'));
     if (targets.length === 0) return;
@@ -64,7 +64,7 @@ export function useScrollRevealObserver(): void {
     targets.forEach((el) => observer.observe(el));
 
     return () => observer.disconnect();
-  }, []);
+  }, [refreshKey]);
 }
 
 export function useCountUp(

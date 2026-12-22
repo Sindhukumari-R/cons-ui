@@ -25,7 +25,7 @@
 .service-card:hover {
   transform: translateY(-8px);
   box-shadow: var(--shadow-md);
-  border-color: rgba(0, 113, 227, 0.35);
+  border-color: rgba(22, 40, 76, 0.32);
 }
 
 .service-icon-box {

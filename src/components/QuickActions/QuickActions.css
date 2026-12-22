@@ -46,22 +46,39 @@
 }
 
 .floating-wa-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  padding: 13px 18px;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
   border-radius: 999px;
-  background: #16a34a;
+  background: #25d366;
   color: #ffffff;
-  font-size: 0.9rem;
-  font-weight: 700;
-  box-shadow: 0 12px 28px rgba(22, 163, 74, 0.35);
-  transition: transform 0.25s var(--ease-out-expo), box-shadow 0.25s ease;
+  box-shadow: 0 12px 28px rgba(37, 211, 102, 0.38);
+  animation: waFloat 3.2s ease-in-out infinite;
+  transition: transform 0.25s var(--ease-out-expo), box-shadow 0.25s ease, background-color 0.2s ease;
 }
 
 .floating-wa-btn:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 16px 34px rgba(22, 163, 74, 0.42);
+  animation-play-state: paused;
+  background: #1ebe5b;
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 16px 34px rgba(37, 211, 102, 0.48);
+}
+
+@keyframes waFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-wa-btn {
+    animation: none;
+  }
 }
 
 .mobile-quick-bar {
@@ -88,7 +105,7 @@
     grid-template-columns: 1fr 1fr;
     gap: 10px;
     padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
-    background: rgba(255, 255, 255, 0.94);
+    background: rgba(253, 251, 247, 0.94);
     backdrop-filter: blur(12px);
     border-top: 1px solid var(--border);
     box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.08);
