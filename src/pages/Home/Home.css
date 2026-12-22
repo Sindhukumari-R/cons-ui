@@ -68,8 +68,8 @@
 .hero-title {
   margin: 0 0 clamp(14px, 2vh, 20px);
   font-size: clamp(2.15rem, 4.4vw, 3.85rem);
-  line-height: 1.06;
-  letter-spacing: -0.035em;
+  line-height: 1.18;
+  letter-spacing: normal;
   font-weight: 800;
   max-width: 14ch;
 }
@@ -113,7 +113,7 @@
 .hero-metric-value {
   font-size: clamp(1.6rem, 2.8vw, 2.1rem);
   font-weight: 800;
-  letter-spacing: -0.03em;
+  letter-spacing: normal;
   color: #ffffff;
 }
 

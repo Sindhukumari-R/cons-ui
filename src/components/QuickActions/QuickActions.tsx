@@ -1,5 +1,5 @@
-import React from 'react';
-import { MessageCircle, Phone } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { ArrowUp, MessageCircle, Phone } from 'lucide-react';
 import './QuickActions.css';
 
 const WHATSAPP_QUICK_URL = `https://wa.me/914567220450?text=${encodeURIComponent(
@@ -7,18 +7,45 @@ const WHATSAPP_QUICK_URL = `https://wa.me/914567220450?text=${encodeURIComponent
 )}`;
 
 export const QuickActions: React.FC = () => {
+  const [showTop, setShowTop] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setShowTop(window.scrollY > 360);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <>
-      <a
-        href={WHATSAPP_QUICK_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="floating-wa-btn"
-        aria-label="Chat with TamilaNex Constructions on WhatsApp"
-      >
-        <MessageCircle size={22} aria-hidden="true" />
-        <span className="floating-wa-label">WhatsApp Us</span>
-      </a>
+      <div className="floating-actions">
+        <button
+          type="button"
+          className={`scroll-top-btn ${showTop ? 'is-visible' : ''}`}
+          onClick={scrollToTop}
+          aria-label="Scroll back to top"
+          title="Back to top"
+        >
+          <ArrowUp size={20} aria-hidden="true" />
+        </button>
+
+        <a
+          href={WHATSAPP_QUICK_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="floating-wa-btn"
+          aria-label="Chat with TamilaNex Constructions on WhatsApp"
+        >
+          <MessageCircle size={22} aria-hidden="true" />
+          <span className="floating-wa-label">WhatsApp Us</span>
+        </a>
+      </div>
 
       <div className="mobile-quick-bar" aria-label="Quick contact actions">
         <a href="tel:+914567220450" className="quick-bar-btn is-call">

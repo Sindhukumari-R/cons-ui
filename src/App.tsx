@@ -3,6 +3,7 @@ import { Header } from './components/Header/Header.tsx';
 import { Footer } from './components/Footer/Footer.tsx';
 import { FAQ } from './components/FAQ/FAQ.tsx';
 import { QuickActions } from './components/QuickActions/QuickActions.tsx';
+import { EnquiryPopup } from './components/EnquiryPopup/EnquiryPopup.tsx';
 import { Home } from './pages/Home/Home.tsx';
 import { About } from './pages/About/About.tsx';
 import { Services } from './pages/Services/Services.tsx';
@@ -62,6 +63,7 @@ export const App: React.FC = () => {
 
       <Footer />
       <QuickActions />
+      <EnquiryPopup />
     </div>
   );
 };

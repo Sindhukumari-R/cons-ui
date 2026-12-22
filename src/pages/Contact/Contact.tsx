@@ -79,7 +79,7 @@ export const Contact: React.FC<ContactProps> = ({ selectedPlan, prefilledDetails
                 <Phone size={18} />
               </span>
               <div>
-                <span className="detail-label">Call Engineer Desk</span>
+                <span className="detail-label">Engineer Desk</span>
                 <span className="detail-value">+91 4567 220 450</span>
               </div>
             </a>

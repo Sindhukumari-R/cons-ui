@@ -67,12 +67,16 @@ export function useScrollRevealObserver(): void {
   }, []);
 }
 
-export function useCountUp(target: number, durationMs = 1300): {
+export function useCountUp(
+  target: number,
+  durationMs = 1300,
+  startFrom = 0
+): {
   ref: React.RefObject<HTMLDivElement>;
   value: number;
 } {
   const ref = useRef<HTMLDivElement>(null);
-  const [value, setValue] = useState(0);
+  const [value, setValue] = useState(startFrom);
   const hasAnimated = useRef(false);
 
   useEffect(() => {
@@ -97,7 +101,7 @@ export function useCountUp(target: number, durationMs = 1300): {
         const elapsed = now - start;
         const t = Math.min(1, elapsed / durationMs);
         const eased = 1 - Math.pow(1 - t, 3);
-        setValue(Math.round(target * eased));
+        setValue(Math.round(startFrom + (target - startFrom) * eased));
         if (t < 1) {
           requestAnimationFrame(step);
         }
@@ -118,7 +122,7 @@ export function useCountUp(target: number, durationMs = 1300): {
 
     observer.observe(element);
     return () => observer.disconnect();
-  }, [target, durationMs]);
+  }, [target, durationMs, startFrom]);
 
   return { ref, value };
 }

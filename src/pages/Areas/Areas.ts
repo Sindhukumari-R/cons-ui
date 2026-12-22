@@ -39,7 +39,7 @@ export const SERVICE_AREAS: ServiceArea[] = [
     id: 'ervadi',
     town: 'Ervadi',
     role: 'Residential Plots',
-    note: 'Turnkey family villas, boundary planning, and turnkey delivery.',
+    note: 'Turnkey family villas, boundary planning, and on-time delivery.',
     activeSites: 1,
   },
 ];

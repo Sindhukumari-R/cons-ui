@@ -23,7 +23,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     links: [
       { label: 'Architecture & Design', href: '#services' },
       { label: 'Civil Construction', href: '#services' },
-      { label: 'Interior Fit-out', href: '#services' },
+      { label: 'Interior Fit-Out', href: '#services' },
       { label: 'Renovation & Remodeling', href: '#services' },
     ],
   },
