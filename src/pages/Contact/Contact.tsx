@@ -11,9 +11,10 @@ import './Contact.css';
 
 interface ContactProps {
   selectedPlan: string;
+  prefilledDetails?: string;
 }
 
-export const Contact: React.FC<ContactProps> = ({ selectedPlan }) => {
+export const Contact: React.FC<ContactProps> = ({ selectedPlan, prefilledDetails }) => {
   const [form, setForm] = useState<ContactFormState>({
     fullName: '',
     phone: '',
@@ -31,6 +32,16 @@ export const Contact: React.FC<ContactProps> = ({ selectedPlan }) => {
       }));
     }
   }, [selectedPlan]);
+
+  useEffect(() => {
+    if (prefilledDetails) {
+      setForm((prev) => ({
+        ...prev,
+        details: prefilledDetails,
+      }));
+      setSubmitted(false);
+    }
+  }, [prefilledDetails]);
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -96,6 +107,12 @@ export const Contact: React.FC<ContactProps> = ({ selectedPlan }) => {
         </div>
 
         <form className="contact-form-card" onSubmit={handleSubmit} noValidate data-animate="fade-right">
+          {prefilledDetails && (
+            <p className="form-prefill-chip">
+              <CheckCircle2 size={15} aria-hidden="true" />
+              <span>Selected project / calculator estimate attached below</span>
+            </p>
+          )}
           <div className="form-group">
             <label htmlFor="fullName" className="form-label">
               Full name *
@@ -167,7 +184,10 @@ export const Contact: React.FC<ContactProps> = ({ selectedPlan }) => {
           {submitted && (
             <div className="form-feedback is-success" role="status">
               <CheckCircle2 size={18} aria-hidden="true" />
-              <span>Request received — a TamilaNex engineer will call you within 24 hours.</span>
+              <span>
+                Request noted — for instant confirmation, tap <strong>WhatsApp Quote</strong> to send
+                your details directly to our engineer desk.
+              </span>
             </div>
           )}
 
